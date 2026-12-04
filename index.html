@@ -344,39 +344,53 @@
       </div>
     </div>
 
-    <div class="galerie">
-      <figure>
-        <img src="bilder/kellerabteil-kartons.webp" width="900" height="1200" loading="lazy"
-             alt="Kellerabteil mit Kartons, Regalen und Weihnachtsdeko">
-        <figcaption>Sie müssen nichts vorsortieren</figcaption>
-      </figure>
-      <figure>
-        <img src="bilder/wohnzimmer-aufloesung.webp" width="900" height="1200" loading="lazy"
-             alt="Wohnzimmer mit Schrankwand, Esstisch und gepackten Taschen während einer Haushaltsauflösung">
-        <figcaption>Wichtiges legen wir für Sie beiseite</figcaption>
-      </figure>
-      <figure>
-        <img src="bilder/transporter-sofa.webp" width="900" height="1200" loading="lazy"
-             alt="Laderaum eines Transporters mit einer zerlegten Ledercouch">
-        <figcaption>Schwere Möbel? Tragen wir.</figcaption>
-      </figure>
-      <figure>
-        <img src="bilder/transporter-beladen.webp" width="900" height="1200" loading="lazy"
-             alt="Bis hinten voll beladener Transporter mit Säcken, Kisten und Flaschen">
-        <figcaption>Wir laden, Sie haben Ruhe</figcaption>
-      </figure>
-      <figure>
-        <img src="bilder/anhaenger-beladen.webp" width="900" height="1200" loading="lazy"
-             alt="Beladener Anhänger mit Gefriertruhe, Leiter, Holzregal und Kabeln">
-        <figcaption>Fachgerecht entsorgt</figcaption>
-      </figure>
-      <figure>
-        <img src="bilder/keller-besenrein.webp" width="900" height="1200" loading="lazy"
-             alt="Leerer, besenreiner Kellerraum mit Metallregalen und Gefriertruhe">
-        <figcaption>Besenrein zurück an Sie</figcaption>
-      </figure>
-    </div>
+    <!-- Galerie: zugeklappt, damit die Seite kurz bleibt. <details> ist ein
+         eingebautes HTML-Element zum Auf- und Zuklappen, braucht kein Skript. -->
+    <details class="galerie-klappe">
+      <summary>Mehr Fotos ansehen <span class="galerie-anzahl">(6)</span></summary>
+      <div class="galerie">
+        <figure>
+          <img src="bilder/kellerabteil-kartons.webp" width="900" height="1200" loading="lazy"
+               alt="Kellerabteil mit Kartons, Regalen und Weihnachtsdeko">
+          <figcaption>Sie müssen nichts vorsortieren</figcaption>
+        </figure>
+        <figure>
+          <img src="bilder/wohnzimmer-aufloesung.webp" width="900" height="1200" loading="lazy"
+               alt="Wohnzimmer mit Schrankwand, Esstisch und gepackten Taschen während einer Haushaltsauflösung">
+          <figcaption>Wichtiges legen wir für Sie beiseite</figcaption>
+        </figure>
+        <figure>
+          <img src="bilder/transporter-sofa.webp" width="900" height="1200" loading="lazy"
+               alt="Laderaum eines Transporters mit einer zerlegten Ledercouch">
+          <figcaption>Schwere Möbel? Tragen wir.</figcaption>
+        </figure>
+        <figure>
+          <img src="bilder/transporter-beladen.webp" width="900" height="1200" loading="lazy"
+               alt="Bis hinten voll beladener Transporter mit Säcken, Kisten und Flaschen">
+          <figcaption>Wir laden, Sie haben Ruhe</figcaption>
+        </figure>
+        <figure>
+          <img src="bilder/anhaenger-beladen.webp" width="900" height="1200" loading="lazy"
+               alt="Beladener Anhänger mit Gefriertruhe, Leiter, Holzregal und Kabeln">
+          <figcaption>Fachgerecht entsorgt</figcaption>
+        </figure>
+        <figure>
+          <img src="bilder/keller-besenrein.webp" width="900" height="1200" loading="lazy"
+               alt="Leerer, besenreiner Kellerraum mit Metallregalen und Gefriertruhe">
+          <figcaption>Besenrein zurück an Sie</figcaption>
+        </figure>
+      </div>
+    </details>
   </div>
+
+  <!-- Großansicht: Foto antippen, dann erscheint es groß. Schließen mit dem
+       ×, mit Tippen daneben oder mit der Esc-Taste. Gesteuert vom Skript
+       „Fotos vergrößern“ weiter unten. -->
+  <dialog class="foto-gross" aria-label="Foto vergrößert">
+    <button class="foto-zu" type="button" aria-label="Schließen">&times;</button>
+    <img src="" alt="">
+    <p class="foto-text"></p>
+  </dialog>
 </section>
 
 <!-- ============================================================
@@ -480,6 +494,36 @@
         feld.setSelectionRange(pos, pos);   // Schreibmarke bleibt an ihrer Stelle
       }
     });
+  })();
+</script>
+
+<!-- Fotos vergrößern: Jedes Foto im Abschnitt „Aus unseren Einsätzen“
+     lässt sich antippen (oder mit Tab + Enter öffnen). -->
+<script>
+  (function () {
+    var box = document.querySelector(".foto-gross");
+    if (!box || !box.showModal) return;          // sehr alte Browser: Fotos bleiben einfach klein
+    var gross = box.querySelector("img");
+    var text = box.querySelector(".foto-text");
+
+    document.querySelectorAll("#einsaetze figure img").forEach(function (bild) {
+      bild.tabIndex = 0;
+      bild.setAttribute("role", "button");
+      var oeffnen = function () {
+        var unterschrift = bild.closest("figure").querySelector("figcaption");
+        gross.src = bild.currentSrc || bild.src;
+        gross.alt = bild.alt;
+        text.textContent = unterschrift ? unterschrift.textContent.trim() : "";
+        box.showModal();
+      };
+      bild.addEventListener("click", oeffnen);
+      bild.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); oeffnen(); }
+      });
+    });
+
+    box.querySelector(".foto-zu").addEventListener("click", function () { box.close(); });
+    box.addEventListener("click", function (e) { if (e.target === box) box.close(); });  // Tippen daneben
   })();
 </script>
 

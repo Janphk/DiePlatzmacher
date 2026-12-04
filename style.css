@@ -592,67 +592,130 @@ select:focus-visible, textarea:focus-visible {
 
 
 /* ---------- 8. Fotos „Aus unseren Einsätzen“ -----------------
-   Zwei Vorher/Nachher-Paare und kleine Galerie mit echten Einsatzfotos.
-   Alle Bilder sind hochkant (3:4) und bekommen dieselben runden
-   Ecken und denselben feinen Rahmen wie die Kärtchen.
+   Zwei Vorher/Nachher-Paare und eine zugeklappte Galerie. Alle
+   Fotos sind bewusst klein (quadratisch) und lassen sich zum
+   Vergrößern antippen (Großansicht ganz unten in diesem Abschnitt).
    ------------------------------------------------------------ */
 .vn-bild img,
 .galerie img {
   width: 100%;
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 1 / 1;        /* quadratisch, damit es kompakt bleibt */
   object-fit: cover;          /* Bild füllt die Fläche, ohne verzerrt zu werden */
   border-radius: var(--radius);
   border: 1px solid var(--line);
   background: #e8ecf3;        /* sichtbar, solange das Bild noch lädt */
+  cursor: zoom-in;            /* Lupe: zeigt, dass man es vergrößern kann */
 }
 
-/* Vorher/Nachher: zwei Paare nebeneinander, unter jedem Paar ein kurzer Text */
+/* Vorher/Nachher: am PC beide Paare nebeneinander (4 Fotos in einer Reihe),
+   auf dem Handy die Paare untereinander, Vorher und Nachher aber immer
+   nebeneinander. */
 .vn-liste {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 32px;
-  margin-bottom: 48px;
+  margin-bottom: 32px;
 }
 .vorher-nachher {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 12px;
+  gap: 10px;
   align-content: start;
 }
 .vn-bild { margin: 0; position: relative; }
 .vn-etikett {
   position: absolute;
-  left: 12px; top: 12px;
+  left: 8px; top: 8px;
   background: var(--ink);
   color: #fff;
-  font-size: .8rem;
+  font-size: .7rem;
   font-weight: 700;
   letter-spacing: .06em;
   text-transform: uppercase;
-  padding: .3em .8em;
+  padding: .25em .7em;
   border-radius: 999px;
+  pointer-events: none;       /* Antippen geht durch auf das Foto */
 }
 .vn-etikett-nachher { background: var(--accent); }
-.vn-text { grid-column: 1 / -1; margin: 4px 0 0; }
-.vn-text strong { display: block; color: var(--ink); font-size: 1.15rem; margin-bottom: .4em; }
+.vn-text { grid-column: 1 / -1; margin: 2px 0 0; font-size: .95rem; }
+.vn-text strong { display: block; color: var(--ink); font-size: 1.05rem; margin-bottom: .2em; }
 
-/* Galerie: drei Bilder pro Reihe am PC, zwei auf dem Handy */
+/* Aufklapp-Knopf für die Galerie (sieht aus wie der helle Knopf oben) */
+.galerie-klappe summary {
+  display: inline-flex;
+  align-items: center;
+  gap: .6em;
+  padding: .7em 1.3em;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+  color: var(--ink);
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;           /* Standard-Dreieck ausblenden … */
+}
+.galerie-klappe summary::-webkit-details-marker { display: none; }
+.galerie-klappe summary::after {   /* … und durch einen eigenen Pfeil ersetzen */
+  content: "";
+  width: .5em; height: .5em;
+  border-right: 2px solid var(--accent);
+  border-bottom: 2px solid var(--accent);
+  transform: translateY(-.15em) rotate(45deg);
+  transition: transform .2s ease;
+}
+.galerie-klappe[open] summary::after { transform: translateY(.1em) rotate(-135deg); }
+.galerie-klappe summary:hover { border-color: rgb(212 118 26 / .45); }
+.galerie-anzahl { color: var(--ink-soft); font-weight: 400; }
+
+/* Galerie: am PC alle 6 Fotos in einer Reihe, auf dem Handy 3 nebeneinander */
 .galerie {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 14px;
+  margin-top: 20px;
 }
 .galerie figure { margin: 0; }
-.galerie img { aspect-ratio: 1 / 1; }   /* quadratisch, damit die Galerie nicht zu lang wird */
 .galerie figcaption {
-  margin-top: 8px;
-  font-size: .9rem;
+  margin-top: 6px;
+  font-size: .82rem;
+  line-height: 1.35;
   color: var(--ink);
   font-weight: 500;
 }
 
+/* Großansicht */
+.foto-gross {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  max-width: min(92vw, 720px);
+  overflow: visible;
+}
+.foto-gross::backdrop { background: rgb(14 23 41 / .85); }
+.foto-gross img {
+  max-height: 80vh;
+  width: auto;
+  margin-inline: auto;
+  border-radius: var(--radius);
+}
+.foto-text { color: #fff; text-align: center; margin: 12px 0 0; font-weight: 500; }
+.foto-zu {
+  position: absolute;
+  top: -14px; right: -14px;
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  border: 0;
+  background: #fff;
+  color: var(--ink);
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+}
+
 @media (max-width: 860px) {
-  .vn-liste { grid-template-columns: 1fr; gap: 36px; }   /* Paare untereinander */
-  .galerie { grid-template-columns: 1fr 1fr; gap: 12px; }
-  .galerie figcaption { font-size: .82rem; }
+  .vn-liste { grid-template-columns: 1fr; gap: 24px; }   /* Paare untereinander */
+  .galerie { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .galerie figcaption { font-size: .75rem; }
+  .foto-zu { top: 8px; right: 8px; }
 }
