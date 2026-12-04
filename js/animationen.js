@@ -3,10 +3,9 @@
    Benötigt: js/gsap.min.js und js/ScrollTrigger.min.js (vorher laden)
 
    Aufbau dieser Datei:
-   1. Einstellungen (hier kannst du gefahrlos Dinge ändern)
-   2. Sanftes Einblenden beim Scrollen
-   3. Linie bei „So läuft es ab“
-   4. Wechselndes Wort in der Überschrift
+   1. Sanftes Einblenden beim Scrollen
+   2. Linie bei „So läuft es ab“
+   3. Strich unter „frei“ in der Überschrift
 
    Wer auf Handy oder PC „Bewegung reduzieren“ eingestellt hat,
    bekommt keine dieser Animationen zu sehen. Die Seite ist dann
@@ -19,24 +18,11 @@
   gsap.registerPlugin(ScrollTrigger);
 
 
-  /* ---------- 1. Einstellungen ------------------------------ */
-
-  // Die Wörter, die in der Überschrift durchwechseln.
-  // Das erste Wort muss dasselbe sein wie in index.html.
-  var WECHSEL_WOERTER = ["Ihr Raum", "Ihr Keller", "Ihr Dachboden", "Ihre Wohnung", "Ihre Garage"];
-
-  // Wechselndes Wort komplett ausschalten? Dann hier false eintragen.
-  var WORT_WECHSEL_AN = true;
-
-  // Sekunden, die jedes Wort stehen bleibt.
-  var WORT_PAUSE = 2.4;
-
-
   var mm = gsap.matchMedia();
 
   mm.add("(prefers-reduced-motion: no-preference)", function () {
 
-    /* ---------- 2. Sanftes Einblenden ----------------------- */
+    /* ---------- 1. Sanftes Einblenden ----------------------- */
 
     // Hero: beim Laden der Seite nacheinander einblenden
     gsap.from(".hero-text > *", {
@@ -69,7 +55,7 @@
     });
 
 
-    /* ---------- 3. Linie bei „So läuft es ab“ --------------- */
+    /* ---------- 2. Linie bei „So läuft es ab“ --------------- */
     // Die Linie selbst ist in style.css gestaltet (.steps::after).
     // Hier wird nur ihr Fortschritt (--linie, 0 bis 1) an das Scrollen gekoppelt.
 
@@ -93,38 +79,17 @@
     }
 
 
-    /* ---------- 4. Wechselndes Wort ------------------------- */
+    /* ---------- 3. Strich unter „frei“ ---------------------- */
+    // Zieht sich einmal ruhig von links nach rechts, nachdem die
+    // Überschrift eingeblendet ist, und bleibt dann stehen.
 
-    var wrap = document.querySelector(".swap-wrap");
-    var word = document.querySelector(".swap-word");
-
-    if (WORT_WECHSEL_AN && wrap && word && WECHSEL_WOERTER.length > 1) {
-      var i = 0;
-      wrap.parentNode.classList.add("swap-aktiv");
-      // Die Breite wird mitanimiert, damit „wird frei.“ weich nachrückt statt zu springen.
-      gsap.set(wrap, { width: word.offsetWidth });
-
-      var naechstesWort = function () {
-        i = (i + 1) % WECHSEL_WOERTER.length;
-        gsap.timeline({ onComplete: function () { gsap.delayedCall(WORT_PAUSE, naechstesWort); } })
-          .to(word, { yPercent: -100, autoAlpha: 0, duration: 0.35, ease: "power2.in" })
-          .add(function () {
-            word.textContent = WECHSEL_WOERTER[i];
-            gsap.to(wrap, { width: word.offsetWidth, duration: 0.45, ease: "power2.inOut" });
-          })
-          .fromTo(word, { yPercent: 100, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.45, ease: "power2.out" });
-      };
-
-      var start = gsap.delayedCall(WORT_PAUSE + 0.6, naechstesWort);
-
-      // Aufräumen, falls jemand währenddessen „Bewegung reduzieren“ einschaltet
-      return function () {
-        start.kill();
-        gsap.killTweensOf(naechstesWort);
-        word.textContent = WECHSEL_WOERTER[0];
-        wrap.parentNode.classList.remove("swap-aktiv");
-        gsap.set(wrap, { clearProps: "width" });
-      };
+    var strich = document.querySelector(".mark-line path");
+    if (strich) {
+      gsap.fromTo(strich,
+        { strokeDasharray: 1, strokeDashoffset: 1 },
+        { strokeDashoffset: 0, duration: 1.1, ease: "power2.inOut", delay: 0.8 }
+      );
     }
+
   });
 })();

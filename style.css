@@ -7,7 +7,7 @@
    3. Bausteine (Buttons, Karten, Formular)
    4. Die einzelnen Abschnitte der Seite
    5. Anpassung für Handy und Tablet
-   6. Animationen (Hover, Glanz, Linie, wechselndes Wort)
+   6. Animationen (Hover, Glanz, Linie)
    ============================================================ */
 
 
@@ -394,25 +394,28 @@ select:focus-visible, textarea:focus-visible {
    stehen in js/animationen.js.
    ------------------------------------------------------------ */
 
-/* Wechselndes Wort in der Überschrift: das Wort gleitet nach oben
-   heraus und das nächste von unten herein. Der Rahmen schneidet ab,
-   was gerade außerhalb ist. */
-.swap-wrap {
-  display: inline-block;
-  overflow: hidden;
-  vertical-align: bottom;
+/* Oranger Strich unter "frei" in der Überschrift.
+   Ohne JavaScript (oder mit „Bewegung reduzieren“) steht er einfach
+   fertig da; animationen.js lässt ihn beim Laden einmal entlangziehen. */
+.mark-frei {
+  position: relative;
   white-space: nowrap;
-  padding-bottom: .08em;   /* Platz für Unterlängen wie g, p */
-  margin-bottom: -.08em;
+  isolation: isolate;      /* Strich liegt hinter den Buchstaben */
 }
-.swap-word { display: inline-block; }
-
-/* Auf schmalen Handys passt „Ihr Dachboden wird frei.“ nicht in eine
-   Zeile. Damit die Seite beim Wortwechsel nicht hin und her springt,
-   steht das wechselnde Wort dort immer in einer eigenen Zeile.
-   (.swap-aktiv wird von animationen.js gesetzt.) */
-@media (max-width: 600px) {
-  .swap-aktiv .swap-wrap { display: block; width: auto !important; }
+.mark-line {
+  position: absolute;
+  left: -3%;
+  bottom: -.14em;
+  width: 106%;
+  height: .36em;
+  z-index: -1;
+  overflow: visible;
+}
+.mark-line path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 9;
+  stroke-linecap: round;
 }
 
 @media (prefers-reduced-motion: no-preference) {
