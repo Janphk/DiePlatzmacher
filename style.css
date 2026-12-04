@@ -9,6 +9,7 @@
    5. Anpassung für Handy und Tablet
    6. Animationen (Hover, Glanz, Linie)
    7. Intro beim ersten Besuch (Strichmännchen)
+   8. Fotos „Aus unseren Einsätzen“
    ============================================================ */
 
 
@@ -588,3 +589,70 @@ select:focus-visible, textarea:focus-visible {
 }
 .intro-skip:hover,
 .intro-skip:focus-visible { color: var(--ink); border-color: var(--accent); }
+
+
+/* ---------- 8. Fotos „Aus unseren Einsätzen“ -----------------
+   Zwei Vorher/Nachher-Paare und kleine Galerie mit echten Einsatzfotos.
+   Alle Bilder sind hochkant (3:4) und bekommen dieselben runden
+   Ecken und denselben feinen Rahmen wie die Kärtchen.
+   ------------------------------------------------------------ */
+.vn-bild img,
+.galerie img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;          /* Bild füllt die Fläche, ohne verzerrt zu werden */
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: #e8ecf3;        /* sichtbar, solange das Bild noch lädt */
+}
+
+/* Vorher/Nachher: zwei Paare nebeneinander, unter jedem Paar ein kurzer Text */
+.vn-liste {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  margin-bottom: 48px;
+}
+.vorher-nachher {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  align-content: start;
+}
+.vn-bild { margin: 0; position: relative; }
+.vn-etikett {
+  position: absolute;
+  left: 12px; top: 12px;
+  background: var(--ink);
+  color: #fff;
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  padding: .3em .8em;
+  border-radius: 999px;
+}
+.vn-etikett-nachher { background: var(--accent); }
+.vn-text { grid-column: 1 / -1; margin: 4px 0 0; }
+.vn-text strong { display: block; color: var(--ink); font-size: 1.15rem; margin-bottom: .4em; }
+
+/* Galerie: drei Bilder pro Reihe am PC, zwei auf dem Handy */
+.galerie {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.galerie figure { margin: 0; }
+.galerie img { aspect-ratio: 1 / 1; }   /* quadratisch, damit die Galerie nicht zu lang wird */
+.galerie figcaption {
+  margin-top: 8px;
+  font-size: .9rem;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+@media (max-width: 860px) {
+  .vn-liste { grid-template-columns: 1fr; gap: 36px; }   /* Paare untereinander */
+  .galerie { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .galerie figcaption { font-size: .82rem; }
+}

@@ -67,7 +67,7 @@
     });
 
     // Gruppen (Kärtchen, Schritte, Häkchen): nacheinander mit kleinem Versatz
-    [".cards .card", ".steps li", ".check-list li"].forEach(function (sel) {
+    [".cards .card", ".steps li", ".check-list li", ".vorher-nachher > *", ".galerie figure"].forEach(function (sel) {
       gsap.set(sel, { y: 32, autoAlpha: 0 });
       ScrollTrigger.batch(sel, {
         start: "top 90%",
