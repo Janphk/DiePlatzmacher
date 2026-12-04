@@ -322,6 +322,15 @@ select:focus-visible, textarea:focus-visible {
   width: 100%;
 }
 .form textarea { resize: vertical; }
+
+/* Eigener Mauszeiger über den Eingabefeldern: kleiner Stift (dunkelblau,
+   orange Spitze, weißer Rand). Der normale Windows-Textzeiger kehrt die Farbe
+   darunter um und wurde über grauen Beispieltexten unsichtbar; der Stift ist
+   auf jedem Hintergrund zu sehen. Die Zahlen "3 21" sind die Stiftspitze. */
+.form input:not([type="checkbox"]),
+.form textarea {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M16.5 3.5l4 4L9 19l-5.5 1.5L5 15z' fill='%23fff' stroke='%23fff' stroke-width='3.5' stroke-linejoin='round'/%3E%3Cpath d='M16.5 3.5l4 4L8.6 19.4l-4-4z' fill='%2314203a'/%3E%3Cpath d='M4.6 15.4l4 4-5.1 1.1z' fill='%23d4761a'/%3E%3Cpath d='M14.6 5.4l4 4' stroke='%23fff' stroke-width='1' opacity='.5'/%3E%3C/svg%3E") 3 21, text;
+}
 .checkbox {
   grid-template-columns: auto 1fr;
   align-items: start;
@@ -376,6 +385,7 @@ select:focus-visible, textarea:focus-visible {
   .two-col { grid-template-columns: 1fr; }
 
   .nav { display: none; }          /* Menü auf dem Handy ausblenden … */
+  .nav-zurueck { display: flex; }  /* … außer „Zurück zur Startseite“ auf Impressum/Datenschutz */
   .header-inner { min-height: 64px; }
   .hero { padding: 48px 0; }
   .section { padding: 56px 0; }

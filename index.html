@@ -12,12 +12,29 @@
 
   <!-- 1. Beim Neuladen immer oben starten. Sonst springt der Browser (vor allem
           Safari auf dem iPhone) dorthin zurück, wo man zuletzt war.
+          Mit „Zurück“ (z. B. von der Datenschutzerklärung) landet man aber
+          wieder dort, wo man vorher war, etwa beim Formular.
        2. Intro: Soll es diesmal laufen? Nur beim ersten Besuch, nicht bei
           „Bewegung reduzieren“ und nicht, wenn ein Link direkt zu einem
           Abschnitt führt (z. B. ...#kontakt). Mit ?intro läuft es immer.
        Muss so früh stehen, damit die Seite nicht kurz aufblitzt. -->
   <script>
+    // Der Browser stellt die Position nicht selbst wieder her, das machen wir:
+    // Beim Verlassen merken wir uns, wo man war. Nur bei „Zurück“ springen
+    // wir wieder dorthin; beim Neuladen oder neuen Öffnen geht es oben los.
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    addEventListener("pagehide", function () {
+      try { sessionStorage.setItem("dpm-position", String(scrollY)); } catch (e) {}
+    });
+    var art = performance.getEntriesByType ? performance.getEntriesByType("navigation")[0] : null;
+    if (art && art.type === "back_forward") {
+      addEventListener("load", function () {
+        try {
+          var y = sessionStorage.getItem("dpm-position");
+          if (y) scrollTo(0, Number(y));
+        } catch (e) {}
+      });
+    }
     try {
       if (location.search.indexOf("intro") > -1 ||
           (!location.hash &&
@@ -306,7 +323,7 @@
 
       <label>
         Telefon
-        <input type="tel" name="telefon" required autocomplete="tel" placeholder="0151 12345678">
+        <input type="tel" name="telefon" required autocomplete="tel" inputmode="tel" minlength="6" placeholder="0151 12345678">
       </label>
 
       <label>
@@ -357,6 +374,24 @@
     </nav>
   </div>
 </footer>
+
+<!-- Telefonfeld: Nur Ziffern und die üblichen Zeichen + ( ) / - und
+     Leerzeichen sind erlaubt. Buchstaben werden sofort wieder entfernt,
+     auch beim Einfügen. -->
+<script>
+  (function () {
+    var feld = document.querySelector('input[name="telefon"]');
+    if (!feld) return;
+    feld.addEventListener("input", function () {
+      var sauber = feld.value.replace(/[^0-9+()\/\- ]/g, "");
+      if (sauber !== feld.value) {
+        var pos = feld.selectionStart - (feld.value.length - sauber.length);
+        feld.value = sauber;
+        feld.setSelectionRange(pos, pos);   // Schreibmarke bleibt an ihrer Stelle
+      }
+    });
+  })();
+</script>
 
 <!-- ============================================================
      ANIMATIONEN

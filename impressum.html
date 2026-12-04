@@ -20,7 +20,7 @@
       </span>
       <span class="logo-text">Die&nbsp;Platzmacher</span>
     </a>
-    <nav class="nav"><a href="index.html">Zurück zur Startseite</a></nav>
+    <nav class="nav nav-zurueck"><a href="index.html">Zurück zur Startseite</a></nav>
   </div>
 </header>
 
@@ -94,5 +94,22 @@
   </div>
 </footer>
 
+<script>
+  // „Zurück zur Startseite“: Kommt man von der Startseite (z. B. über den
+  // Link im Formular), geht es genau an die vorherige Stelle zurück, und
+  // schon Eingetipptes im Formular bleibt erhalten. Sonst ganz normal zur Startseite.
+  (function () {
+    var link = document.querySelector(".nav-zurueck a");
+    var ordner = location.href.replace(/[^\/]*$/, "");   // Adresse ohne Dateinamen
+    var vonStartseite = location.protocol !== "file:" &&
+      (document.referrer === ordner || document.referrer.indexOf(ordner + "index.html") === 0);
+    if (link && vonStartseite && history.length > 1) {
+      link.addEventListener("click", function (e) {
+        e.preventDefault();
+        history.back();
+      });
+    }
+  })();
+</script>
 </body>
 </html>
