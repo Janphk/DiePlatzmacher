@@ -55,14 +55,16 @@
   <div class="wrap hero-inner">
     <div class="hero-text">
       <p class="eyebrow">Entrümpelung im Rhein-Main-Gebiet</p>
-      <h1>Ihr Raum wird frei.<br>Zum Festpreis, in einem Tag.</h1>
+      <!-- Der Teil in <span class="swap-word"> wechselt per Animation durch
+           (Keller, Dachboden …). Die Wörter stehen in js/animationen.js. -->
+      <h1><span class="swap-wrap"><span class="swap-word">Ihr Raum</span></span> wird frei.<br>Zum Festpreis, in einem Tag.</h1>
       <p class="lead">
         Wohnung, Keller, Dachboden oder komplette Haushaltsauflösung – wir räumen,
         entsorgen fachgerecht und übergeben besenrein. Die Besichtigung und das
         Angebot sind für Sie kostenlos.
       </p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#kontakt">Kostenloses Angebot anfordern</a>
+        <a class="btn btn-primary btn-shine" href="#kontakt">Kostenloses Angebot anfordern</a>
         <a class="btn btn-ghost" href="tel:+4915170009876">Oder direkt anrufen</a>
       </div>
     </div>
@@ -278,5 +280,15 @@
   </div>
 </footer>
 
+<!-- ============================================================
+     ANIMATIONEN
+     GSAP (gsap.com) liegt als Datei im Ordner js/ und wird nicht von
+     einem fremden Server geladen. Dadurch werden keine Besucherdaten
+     an Dritte übertragen. Fällt das Skript aus, ist die Seite trotzdem
+     komplett sichtbar, nur eben ohne Bewegung.
+     ============================================================ -->
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
+<script src="js/animationen.js"></script>
 </body>
 </html>

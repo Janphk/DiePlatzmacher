@@ -7,6 +7,7 @@
    3. Bausteine (Buttons, Karten, Formular)
    4. Die einzelnen Abschnitte der Seite
    5. Anpassung für Handy und Tablet
+   6. Animationen (Hover, Glanz, Linie, wechselndes Wort)
    ============================================================ */
 
 
@@ -251,6 +252,8 @@ select:focus-visible, textarea:focus-visible {
 }
 .steps li { position: relative; }
 .step-num {
+  position: relative;
+  z-index: 1;            /* Kreis liegt über der Ablauf-Linie */
   display: grid; place-items: center;
   width: 40px; height: 40px;
   border-radius: 50%;
@@ -382,3 +385,118 @@ select:focus-visible, textarea:focus-visible {
   .logo-text { display: none; }    /* … auf sehr schmalen Displays nur das Kürzel */
   .btn-big { font-size: 1.15rem; }
 }
+
+
+/* ---------- 6. Animationen -----------------------------------
+   Alles hier ist nur Verzierung. Wer am Gerät „Bewegung
+   reduzieren“ eingestellt hat, bekommt es nicht zu sehen
+   (prefers-reduced-motion). Die Einblend-Effekte beim Scrollen
+   stehen in js/animationen.js.
+   ------------------------------------------------------------ */
+
+/* Wechselndes Wort in der Überschrift: das Wort gleitet nach oben
+   heraus und das nächste von unten herein. Der Rahmen schneidet ab,
+   was gerade außerhalb ist. */
+.swap-wrap {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  white-space: nowrap;
+  padding-bottom: .08em;   /* Platz für Unterlängen wie g, p */
+  margin-bottom: -.08em;
+}
+.swap-word { display: inline-block; }
+
+/* Auf schmalen Handys passt „Ihr Dachboden wird frei.“ nicht in eine
+   Zeile. Damit die Seite beim Wortwechsel nicht hin und her springt,
+   steht das wechselnde Wort dort immer in einer eigenen Zeile.
+   (.swap-aktiv wird von animationen.js gesetzt.) */
+@media (max-width: 600px) {
+  .swap-aktiv .swap-wrap { display: block; width: auto !important; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+  /* Leistungs-Kärtchen heben sich beim Drüberfahren leicht an.
+     "translate" statt "transform", damit es sich nicht mit dem
+     Einblenden aus animationen.js in die Quere kommt. */
+  .card {
+    transition: translate .25s ease, box-shadow .25s ease, border-color .25s ease;
+  }
+  .card:hover {
+    translate: 0 -4px;
+    box-shadow: var(--shadow);
+    border-color: rgb(212 118 26 / .45);   /* Orange, halb durchsichtig */
+  }
+
+  /* Glanz, der alle paar Sekunden über den Hauptknopf läuft */
+  .btn-shine {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .btn-shine::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 60%;
+    background: linear-gradient(100deg, transparent, rgb(255 255 255 / .38), transparent);
+    transform: translateX(-180%) skewX(-18deg);
+    animation: shine 6s ease-in-out 2s infinite;
+    pointer-events: none;
+  }
+  @keyframes shine {
+    0%        { transform: translateX(-180%) skewX(-18deg); }
+    18%, 100% { transform: translateX(280%)  skewX(-18deg); }
+  }
+}
+
+/* Ablauf-Linie: verbindet die Kreise 1 bis 4 und „zeichnet“ sich
+   beim Scrollen. Erscheint nur, wenn animationen.js läuft
+   (Klasse .steps-animated). --linie geht von 0 (leer) bis 1 (voll). */
+.steps-animated { position: relative; }
+.steps-animated li { z-index: 1; }            /* Schritte liegen über der Linie */
+.steps-animated::before,
+.steps-animated::after {
+  content: "";
+  position: absolute;
+  height: 2px;
+  top: 19px;                                   /* Mitte der 40px-Kreise */
+  left: 20px;
+  right: calc((100% - 3 * 28px) / 4 - 20px);   /* endet in der Mitte des 4. Kreises */
+  border-radius: 2px;
+  z-index: 0;
+}
+.steps-animated::before { background: var(--line); }            /* blasse Spur */
+.steps-animated::after {
+  background: var(--accent);                                     /* orange Linie */
+  transform-origin: left center;
+  transform: scaleX(var(--linie, 0));
+}
+
+@media (min-width: 861px) {
+  /* Auf großen Bildschirmen immer vier Schritte nebeneinander,
+     damit die Linie sauber durch alle Kreise läuft. */
+  .steps-animated { grid-template-columns: repeat(4, 1fr); }
+}
+
+@media (max-width: 860px) {
+  /* Auf Handy und Tablet: Schritte untereinander, Kreis links,
+     die Linie läuft senkrecht an den Kreisen entlang. */
+  .steps-animated { grid-template-columns: 1fr; }
+  .steps-animated li { padding-left: 60px; min-height: 40px; }
+  .steps-animated .step-num { position: absolute; left: 0; top: 0; margin: 0; }
+  .steps-animated h3 { padding-top: 8px; }
+  .steps-animated::before,
+  .steps-animated::after {
+    width: 2px; height: auto;
+    left: 19px; right: auto;
+    top: 20px;
+    bottom: var(--linie-ende, 20px);
+  }
+  .steps-animated::after {
+    transform-origin: center top;
+    transform: scaleY(var(--linie, 0));
+  }
+}
+
