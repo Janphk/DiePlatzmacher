@@ -10,13 +10,18 @@
   <!-- Der Text, den Google unter dem blauen Link anzeigt. Max. ca. 155 Zeichen. -->
   <meta name="description" content="Entrümpelung, Haushaltsauflösung und Kellerentrümpelung im Rhein-Main-Gebiet. Kostenlose Besichtigung, Festpreis, besenreine Übergabe. Jetzt anrufen.">
 
-  <!-- Intro: Soll es diesmal laufen? Nur beim ersten Besuch, nicht bei
-       „Bewegung reduzieren“. Mit index.html?intro kann man es jederzeit ansehen.
+  <!-- 1. Beim Neuladen immer oben starten. Sonst springt der Browser (vor allem
+          Safari auf dem iPhone) dorthin zurück, wo man zuletzt war.
+       2. Intro: Soll es diesmal laufen? Nur beim ersten Besuch, nicht bei
+          „Bewegung reduzieren“ und nicht, wenn ein Link direkt zu einem
+          Abschnitt führt (z. B. ...#kontakt). Mit ?intro läuft es immer.
        Muss so früh stehen, damit die Seite nicht kurz aufblitzt. -->
   <script>
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
     try {
       if (location.search.indexOf("intro") > -1 ||
-          (!localStorage.getItem("dpm-intro-gesehen") &&
+          (!location.hash &&
+           !localStorage.getItem("dpm-intro-gesehen") &&
            !matchMedia("(prefers-reduced-motion: reduce)").matches)) {
         document.documentElement.classList.add("intro");
       }
