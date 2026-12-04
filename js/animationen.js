@@ -4,8 +4,10 @@
 
    Aufbau dieser Datei:
    1. Startbereich: Überschrift, Kasten und Strich unter „frei“
-   2. Sanftes Einblenden beim Scrollen
-   3. Linie bei „So läuft es ab“
+   2. Linie bei „So läuft es ab“
+
+   Bewusst ruhig gehalten: Nur der Startbereich blendet einmal
+   ein. Alles weiter unten ist sofort da, ohne Einblenden.
 
    Wer auf Handy oder PC „Bewegung reduzieren“ eingestellt hat,
    bekommt keine dieser Animationen zu sehen. Die Seite ist dann
@@ -25,13 +27,13 @@
     // Läuft gerade das Intro (js/intro.js), startet das hier erst,
     // wenn das Intro fertig ist. Sonst sofort beim Laden.
 
+    // Eine einheitliche Bewegung für das Einblenden: 8 Pixel hoch,
+    // gleiche Dauer, gleiche Kurve.
+    var einblenden = { y: 8, autoAlpha: 0, duration: 0.6, ease: "power2.out" };
+
     var startbereich = function () {
-      gsap.from(".hero-text > *", {
-        y: 24, autoAlpha: 0, duration: 0.7, ease: "power2.out", stagger: 0.08
-      });
-      gsap.from(".trust-card li", {
-        y: 16, autoAlpha: 0, duration: 0.6, ease: "power2.out", stagger: 0.1, delay: 0.3
-      });
+      gsap.from(".hero-text > *", Object.assign({}, einblenden, { stagger: 0.06 }));
+      gsap.from(".hero-bild, .zusagen", Object.assign({}, einblenden, { delay: 0.2, stagger: 0.1 }));
 
       // Strich unter „frei“: zieht sich einmal von links nach rechts.
       //   delay    = nach wie vielen Sekunden er losgeht
@@ -54,32 +56,7 @@
     }
 
 
-    /* ---------- 2. Sanftes Einblenden beim Scrollen --------- */
-
-    // Einzelne Elemente: blenden ein, sobald sie ins Bild scrollen
-    gsap.utils.toArray(
-      ".section h2, .section-intro, #warum .two-col > div > p, .area-box, #kontakt .lead, .direct-contact, .form"
-    ).forEach(function (el) {
-      gsap.from(el, {
-        y: 28, autoAlpha: 0, duration: 0.7, ease: "power2.out",
-        scrollTrigger: { trigger: el, start: "top 88%", once: true }
-      });
-    });
-
-    // Gruppen (Kärtchen, Schritte, Häkchen): nacheinander mit kleinem Versatz
-    [".cards .card", ".steps li", ".check-list li", ".vorher-nachher > *"].forEach(function (sel) {
-      gsap.set(sel, { y: 32, autoAlpha: 0 });
-      ScrollTrigger.batch(sel, {
-        start: "top 90%",
-        once: true,
-        onEnter: function (els) {
-          gsap.to(els, { y: 0, autoAlpha: 1, duration: 0.7, ease: "power2.out", stagger: 0.12 });
-        }
-      });
-    });
-
-
-    /* ---------- 3. Linie bei „So läuft es ab“ --------------- */
+    /* ---------- 2. Linie bei „So läuft es ab“ --------------- */
     // Die Linie selbst ist in style.css gestaltet (.steps::after).
     // Hier wird nur ihr Fortschritt (--linie, 0 bis 1) an das Scrollen gekoppelt.
 

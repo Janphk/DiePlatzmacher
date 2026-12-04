@@ -7,7 +7,7 @@
    3. Bausteine (Buttons, Karten, Formular)
    4. Die einzelnen Abschnitte der Seite
    5. Anpassung für Handy und Tablet
-   6. Animationen (Hover, Glanz, Linie)
+   6. Animationen (Glanz, Linien)
    7. Intro beim ersten Besuch (Strichmännchen)
    8. Fotos „Aus unseren Einsätzen“
    ============================================================ */
@@ -22,7 +22,8 @@
   --ink:        #14203a;   /* Dunkelblau, Haupttext und dunkle Flächen */
   --ink-soft:   #47526b;   /* Grauer Fließtext */
   --accent:     #d4761a;   /* Warmes Orange, für Knöpfe und Akzente */
-  --accent-dk:  #b0600f;   /* Dieselbe Farbe dunkler, für Hover */
+  --accent-dk:  #b0600f;   /* Dieselbe Farbe dunkler: Fläche für Knöpfe mit weißer Schrift (gut lesbar) */
+  --accent-dkr: #9a520b;   /* Noch dunkler, für Hover auf diesen Knöpfen */
   --bg:         #ffffff;
   --bg-alt:     #f4f6f9;   /* Sehr helles Grau für abgesetzte Abschnitte */
   /* Rahmenfarbe halbtransparent statt festem Hex-Wert: Das Dunkelblau mit
@@ -30,7 +31,18 @@
      automatisch an, wenn der Rahmen auf Grau, dem Verlauf im Hero oder dem
      durchscheinenden Kopfbereich liegt. */
   --line:       rgb(20 32 58 / 0.13);
-  --radius:     10px;
+  /* Ecken: drei feste Größen statt vieler verschiedener */
+  --radius:      10px;     /* Knöpfe */
+  --radius-feld: 8px;      /* Eingabefelder */
+  --radius-box:  12px;     /* Karten, Kästen, Fotos */
+  --radius-tag:  6px;      /* kleine Etiketten wie „Vorher“ */
+  /* Schriftgrößen: eine feste, kleine Reihe. Fließtext ist 17px. */
+  --fs-xs:   .8125rem;     /* 13px */
+  --fs-sm:   .875rem;      /* 14px */
+  --fs-md:   .9375rem;     /* 15px */
+  --fs-base: 1.0625rem;    /* 17px */
+  --fs-lg:   1.1875rem;    /* 19px */
+  --fs-xl:   1.375rem;     /* 22px */
   --wrap:       1120px;    /* Maximale Inhaltsbreite */
   --shadow:     0 1px 2px rgba(20,32,58,.06), 0 8px 24px rgba(20,32,58,.07);
 }
@@ -45,7 +57,7 @@
 body {
   margin: 0;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  font-size: 17px;
+  font-size: var(--fs-base);
   line-height: 1.65;
   color: var(--ink-soft);
   background: var(--bg);
@@ -56,6 +68,7 @@ h1, h2, h3 {
   color: var(--ink);
   line-height: 1.2;
   margin: 0 0 .5em;
+  font-weight: 600;
   letter-spacing: -.01em;
   /* Deutsche Komposita wie "Wohnungsentrümpelung" sind lang und würden
      sonst aus schmalen Karten herauslaufen. Zusammen mit lang="de" im
@@ -65,8 +78,8 @@ h1, h2, h3 {
 }
 
 h1 { font-size: clamp(2rem, 5vw, 3.1rem); }   /* clamp: wächst mit der Fensterbreite, aber nur zwischen min und max */
-h2 { font-size: clamp(1.6rem, 3.5vw, 2.2rem); }
-h3 { font-size: 1.15rem; }
+h2 { font-size: clamp(1.75rem, 3.5vw, 2.25rem); }
+h3 { font-size: var(--fs-lg); }
 
 p { margin: 0 0 1em; }
 
@@ -81,8 +94,8 @@ img { max-width: 100%; height: auto; display: block; }
   padding-inline: 24px;
 }
 
-.lead { font-size: 1.1rem; }
-.small { font-size: .875rem; opacity: .8; }
+.lead { font-size: var(--fs-lg); }
+.small { font-size: var(--fs-sm); opacity: .8; }
 
 /* Tastatur-Bedienbarkeit: sichtbarer Fokusrahmen */
 a:focus-visible, button:focus-visible, input:focus-visible,
@@ -98,8 +111,9 @@ select:focus-visible, textarea:focus-visible {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: .5em;
-  padding: .8em 1.5em;
+  gap: 8px;
+  min-height: 48px;          /* feste Höhe statt Innenabstand in em */
+  padding: 0 24px;
   border: 0;
   border-radius: var(--radius);
   font: inherit;
@@ -110,8 +124,8 @@ select:focus-visible, textarea:focus-visible {
 }
 .btn:active { transform: translateY(1px); }
 
-.btn-primary { background: var(--accent); color: #fff; }
-.btn-primary:hover { background: var(--accent-dk); }
+.btn-primary { background: var(--accent-dk); color: #fff; }
+.btn-primary:hover { background: var(--accent-dkr); }
 
 .btn-ghost {
   background: transparent;
@@ -123,13 +137,12 @@ select:focus-visible, textarea:focus-visible {
 .btn-phone {
   background: var(--bg-alt);
   color: var(--ink);
-  font-weight: 700;
-  padding: .55em 1em;
+  padding: 0 16px;
 }
 .btn-phone:hover { background: #e8ecf3; }
 .btn-phone svg { width: 18px; height: 18px; fill: var(--accent); }
 
-.btn-big   { font-size: 1.3rem; padding: .7em 1.4em; }
+.btn-big   { font-size: var(--fs-xl); min-height: 56px; padding: 0 28px; }
 .btn-block { width: 100%; }
 
 
@@ -153,9 +166,9 @@ select:focus-visible, textarea:focus-visible {
 .logo {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   text-decoration: none;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--ink);
   margin-right: auto;    /* schiebt alles Weitere nach rechts */
 }
@@ -168,15 +181,34 @@ select:focus-visible, textarea:focus-visible {
 }
 .logo-mark svg { width: 100%; height: 100%; }
 .logo-mark text { font-family: inherit; }   /* Monogramm in derselben Schrift wie die Seite */
-.logo-text { font-size: 1.1rem; }
+.logo-text { font-size: var(--fs-base); }
 
-.nav { display: flex; gap: 22px; }
+.nav { display: flex; gap: 24px; }
 .nav a {
   color: var(--ink-soft);
   text-decoration: none;
   font-weight: 500;
 }
 .nav a:hover { color: var(--accent-dk); }
+
+/* Menüknopf (☰) – nur auf dem Handy sichtbar, siehe Abschnitt 5 */
+.nav-knopf {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 48px; height: 48px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.nav-knopf svg { width: 22px; height: 22px; }
+.nav-knopf .zu { display: none; }
+.menu-offen .nav-knopf .auf { display: none; }
+.menu-offen .nav-knopf .zu  { display: block; }
 
 /* Hero */
 .hero {
@@ -190,30 +222,42 @@ select:focus-visible, textarea:focus-visible {
   align-items: center;
 }
 .eyebrow {
-  text-transform: uppercase;
-  letter-spacing: .09em;
-  font-size: .8rem;
-  font-weight: 700;
+  font-size: var(--fs-sm);
+  font-weight: 600;
   color: var(--accent-dk);
-  margin-bottom: .8em;
+  margin-bottom: 12px;
 }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 
-.trust-card {
-  list-style: none;
-  margin: 0; padding: 26px;
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  box-shadow: var(--shadow);
+/* Vorher/Nachher-Paar rechts im Startbereich */
+.hero-bild { margin: 0; }
+.hero-paar {
   display: grid;
-  gap: 18px;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
 }
-.trust-card li { font-size: .95rem; }
-.trust-card strong {
+.hero-paar img { cursor: auto; }   /* Form kommt von .vn-bild img (quadratisch, Abschnitt 8) */
+.hero-bild figcaption {
+  margin-top: 8px;
+  font-size: var(--fs-sm);
+  color: var(--ink-soft);
+}
+
+/* Die vier Zusagen als ruhige Reihe: keine Karte, nur eine feine Linie darüber */
+.zusagen {
+  list-style: none;
+  margin: 48px 0 0;
+  padding: 24px 0 0;
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+.zusagen li { font-size: var(--fs-md); }
+.zusagen strong {
   display: block;
   color: var(--ink);
-  margin-bottom: 2px;
+  margin-bottom: 4px;
 }
 
 /* Allgemeine Abschnitte */
@@ -237,8 +281,8 @@ select:focus-visible, textarea:focus-visible {
 .card {
   background: #fff;
   border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 26px;
+  border-radius: var(--radius-box);
+  padding: 24px;
 }
 .card p:last-child { margin-bottom: 0; }
 .section-alt .card { background: #fff; }
@@ -259,16 +303,16 @@ select:focus-visible, textarea:focus-visible {
   display: grid; place-items: center;
   width: 40px; height: 40px;
   border-radius: 50%;
-  background: var(--accent);
+  background: var(--accent-dk);
   color: #fff;
-  font-weight: 700;
-  margin-bottom: 14px;
+  font-weight: 600;
+  margin-bottom: 16px;
 }
-.steps p { margin: 0; font-size: .96rem; }
+.steps p { margin: 0; font-size: var(--fs-md); }
 
 /* Häkchenliste */
-.check-list { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 14px; }
-.check-list li { padding-left: 30px; position: relative; }
+.check-list { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 12px; }
+.check-list li { padding-left: 28px; position: relative; }
 .check-list li::before {
   content: "✓";
   position: absolute; left: 0; top: 0;
@@ -281,7 +325,7 @@ select:focus-visible, textarea:focus-visible {
 .area-box {
   background: var(--bg-alt);
   border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border-radius: var(--radius-box);
   padding: 28px;
 }
 .area-list { color: var(--ink); font-weight: 500; }
@@ -292,14 +336,16 @@ select:focus-visible, textarea:focus-visible {
   color: #c7cfdf;
 }
 .section-dark h2 { color: #fff; }
-.section-dark a { color: #f0b070; }
-.direct-contact { margin-top: 32px; display: grid; gap: 14px; justify-items: start; }
-.mail-link { font-size: 1.05rem; }
+/* Nur Textlinks orange-hell; Knöpfe behalten ihre weiße Schrift */
+.section-dark a:not(.btn) { color: #f0b070; }
+.section-dark .form a { color: var(--accent-dk); }   /* im weißen Formular wieder dunkel */
+.direct-contact { margin-top: 32px; display: grid; gap: 16px; justify-items: start; }
+.mail-link { font-size: var(--fs-base); }
 
 /* Formular */
 .form {
   background: #fff;
-  border-radius: 14px;
+  border-radius: var(--radius-box);
   padding: 28px;
   display: grid;
   gap: 16px;
@@ -307,17 +353,19 @@ select:focus-visible, textarea:focus-visible {
 }
 .form label {
   display: grid;
-  gap: 6px;
-  font-size: .9rem;
+  gap: 8px;
+  font-size: var(--fs-md);
   font-weight: 600;
   color: var(--ink);
 }
 .form input, .form select, .form textarea {
   font: inherit;
   font-weight: 400;
-  padding: .65em .8em;
+  line-height: 1.4;
+  min-height: 48px;
+  padding: 8px 12px;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--radius-feld);
   background: #fff;
   color: var(--ink);
   width: 100%;
@@ -332,22 +380,22 @@ select:focus-visible, textarea:focus-visible {
 .form textarea {
   cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='22' viewBox='0 0 12 22'%3E%3Cpath d='M3 2.5c1.6 0 2.4.4 3 1.2.6-.8 1.4-1.2 3-1.2M6 3.7v14.6M3 19.5c1.6 0 2.4-.4 3-1.2.6.8 1.4 1.2 3 1.2' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M3 2.5c1.6 0 2.4.4 3 1.2.6-.8 1.4-1.2 3-1.2M6 3.7v14.6M3 19.5c1.6 0 2.4-.4 3-1.2.6.8 1.4 1.2 3 1.2' fill='none' stroke='%2314203a' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 6 11, text;
 }
-.checkbox {
+.form .checkbox {
   grid-template-columns: auto 1fr;
   align-items: start;
-  gap: 10px;
+  gap: 8px;
   font-weight: 400;
-  font-size: .85rem;
+  font-size: var(--fs-sm);
   color: var(--ink-soft);
 }
-.checkbox input { width: auto; margin-top: .3em; }
+.checkbox input { width: auto; min-height: 0; margin-top: .3em; }
 
 /* Fußzeile */
 .site-footer {
   background: #0e1729;
   color: #9aa6bd;
   padding: 28px 0;
-  font-size: .9rem;
+  font-size: var(--fs-md);
 }
 .footer-inner {
   display: flex;
@@ -365,14 +413,14 @@ select:focus-visible, textarea:focus-visible {
 /* Rechtstexte (Impressum, Datenschutz) */
 .legal { padding: 56px 0 72px; }
 .legal .wrap { max-width: 760px; }
-.legal h2 { font-size: 1.35rem; margin-top: 2em; }
+.legal h2 { font-size: var(--fs-xl); margin-top: 2em; }
 .legal .placeholder {
   background: #fff8e6;
   border-left: 4px solid var(--accent);
-  padding: 14px 18px;
+  padding: 12px 16px;
   border-radius: 0 8px 8px 0;
   margin-bottom: 1.5em;
-  font-size: .95rem;
+  font-size: var(--fs-md);
 }
 
 
@@ -385,25 +433,52 @@ select:focus-visible, textarea:focus-visible {
   .hero-inner,
   .two-col { grid-template-columns: 1fr; }
 
-  .nav { display: none; }          /* Menü auf dem Handy ausblenden … */
-  .nav-zurueck { display: flex; }  /* … außer „Zurück zur Startseite“ auf Impressum/Datenschutz */
-  .header-inner { min-height: 64px; }
+  .header-inner { min-height: 64px; gap: 12px; }
+
+  /* Menü auf dem Handy: hinter dem Menüknopf (☰) versteckt, klappt
+     beim Antippen unter dem Kopfbereich auf. Gesteuert vom Skript
+     „Menü auf dem Handy“ in index.html. */
+  .nav-knopf { display: inline-flex; }
+  .nav:not(.nav-zurueck) {
+    display: none;
+    position: absolute;
+    top: 100%; left: 0; right: 0;
+    flex-direction: column;
+    gap: 0;
+    padding: 8px 24px 16px;
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 12px 24px rgb(20 32 58 / .08);
+  }
+  .menu-offen .nav:not(.nav-zurueck) { display: flex; }
+  .nav:not(.nav-zurueck) a {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    border-bottom: 1px solid var(--line);
+  }
+  .nav:not(.nav-zurueck) a:last-child { border-bottom: 0; }
+  .nav-zurueck { display: flex; }  /* „Zurück zur Startseite“ auf Impressum/Datenschutz bleibt sichtbar */
   .hero { padding: 48px 0; }
   .section { padding: 56px 0; }
   .footer-inner { flex-direction: column; align-items: flex-start; }
 }
 
-@media (max-width: 420px) {
-  .logo-text { display: none; }    /* … auf sehr schmalen Displays nur das Kürzel */
-  .btn-big { font-size: 1.15rem; }
+@media (max-width: 860px) {
+  .zusagen { grid-template-columns: 1fr 1fr; margin-top: 32px; }
+}
+
+@media (max-width: 520px) {
+  .logo-text { display: none; }    /* auf schmalen Displays nur das Kürzel, damit Telefon und Menü Platz haben */
+  .btn-big { font-size: var(--fs-lg); }
 }
 
 
 /* ---------- 6. Animationen -----------------------------------
    Alles hier ist nur Verzierung. Wer am Gerät „Bewegung
    reduzieren“ eingestellt hat, bekommt es nicht zu sehen
-   (prefers-reduced-motion). Die Einblend-Effekte beim Scrollen
-   stehen in js/animationen.js.
+   (prefers-reduced-motion). Das Einblenden des Startbereichs
+   steht in js/animationen.js.
    ------------------------------------------------------------ */
 
 /* Oranger Strich unter "frei" in der Überschrift.
@@ -431,18 +506,6 @@ select:focus-visible, textarea:focus-visible {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-
-  /* Leistungs-Kärtchen heben sich beim Drüberfahren leicht an.
-     "translate" statt "transform", damit es sich nicht mit dem
-     Einblenden aus animationen.js in die Quere kommt. */
-  .card {
-    transition: translate .25s ease, box-shadow .25s ease, border-color .25s ease;
-  }
-  .card:hover {
-    translate: 0 -4px;
-    box-shadow: var(--shadow);
-    border-color: rgb(212 118 26 / .45);   /* Orange, halb durchsichtig */
-  }
 
   /* Glanz, der alle paar Sekunden über den Hauptknopf läuft */
   .btn-shine {
@@ -544,9 +607,9 @@ select:focus-visible, textarea:focus-visible {
 .intro-logo {
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-weight: 700;
-  font-size: 1.1rem;
+  gap: 8px;
+  font-weight: 600;
+  font-size: var(--fs-base);
   color: var(--ink);
 }
 
@@ -579,12 +642,13 @@ select:focus-visible, textarea:focus-visible {
   right: 20px;
   bottom: 20px;
   font: inherit;
-  font-size: .9rem;
+  font-size: var(--fs-sm);
   color: var(--ink-soft);
   background: rgb(255 255 255 / .8);
   border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: .45em 1.1em;
+  border-radius: var(--radius);
+  min-height: 40px;
+  padding: 0 16px;
   cursor: pointer;
 }
 .intro-skip:hover,
@@ -601,25 +665,28 @@ select:focus-visible, textarea:focus-visible {
   width: 100%;
   aspect-ratio: 1 / 1;        /* quadratisch, damit es kompakt bleibt */
   object-fit: cover;          /* Bild füllt die Fläche, ohne verzerrt zu werden */
-  border-radius: var(--radius);
+  border-radius: var(--radius-box);
   border: 1px solid var(--line);
   background: #e8ecf3;        /* sichtbar, solange das Bild noch lädt */
   cursor: zoom-in;            /* Lupe: zeigt, dass man es vergrößern kann */
 }
 
-/* Vorher/Nachher: am PC beide Paare nebeneinander (4 Fotos in einer Reihe),
-   auf dem Handy die Paare untereinander, Vorher und Nachher aber immer
-   nebeneinander. */
+/* Vorher/Nachher: am PC die zwei Fotos links und der Text rechts daneben,
+   auf dem Handy der Text unter den Fotos. Vorher und Nachher stehen
+   immer nebeneinander. (Das zweite Paar steht oben im Startbereich.) */
 .vn-liste {
   display: grid;
-  grid-template-columns: 1fr 1fr;
   gap: 32px;
   margin-bottom: 32px;
+}
+@media (min-width: 861px) {
+  .vn-liste .vorher-nachher { grid-template-columns: minmax(0, 260px) minmax(0, 260px) 1fr; }
+  .vn-liste .vn-text { grid-column: auto; align-self: center; margin: 0 0 0 24px; max-width: 46ch; }
 }
 .vorher-nachher {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  gap: 8px;
   align-content: start;
 }
 .vn-bild { margin: 0; position: relative; }
@@ -628,24 +695,23 @@ select:focus-visible, textarea:focus-visible {
   left: 8px; top: 8px;
   background: var(--ink);
   color: #fff;
-  font-size: .7rem;
-  font-weight: 700;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-  padding: .25em .7em;
-  border-radius: 999px;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--radius-tag);
   pointer-events: none;       /* Antippen geht durch auf das Foto */
 }
-.vn-etikett-nachher { background: var(--accent); }
-.vn-text { grid-column: 1 / -1; margin: 2px 0 0; font-size: .95rem; }
-.vn-text strong { display: block; color: var(--ink); font-size: 1.05rem; margin-bottom: .2em; }
+.vn-etikett-nachher { background: var(--accent-dk); }
+.vn-text { grid-column: 1 / -1; margin: 4px 0 0; font-size: var(--fs-md); }
+.vn-text strong { display: block; color: var(--ink); font-size: var(--fs-base); font-weight: 600; margin-bottom: 4px; }
 
 /* Aufklapp-Knopf für die Galerie (sieht aus wie der helle Knopf oben) */
 .galerie-klappe summary {
   display: inline-flex;
   align-items: center;
-  gap: .6em;
-  padding: .7em 1.3em;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 20px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: #fff;
@@ -671,13 +737,13 @@ select:focus-visible, textarea:focus-visible {
 .galerie {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
-  gap: 14px;
+  gap: 16px;
   margin-top: 20px;
 }
 .galerie figure { margin: 0; }
 .galerie figcaption {
-  margin-top: 6px;
-  font-size: .82rem;
+  margin-top: 8px;
+  font-size: var(--fs-sm);
   line-height: 1.35;
   color: var(--ink);
   font-weight: 500;
@@ -696,7 +762,7 @@ select:focus-visible, textarea:focus-visible {
   max-height: 80vh;
   width: auto;
   margin-inline: auto;
-  border-radius: var(--radius);
+  border-radius: var(--radius-box);
 }
 .foto-text { color: #fff; text-align: center; margin: 12px 0 0; font-weight: 500; }
 .foto-zu {
@@ -714,8 +780,7 @@ select:focus-visible, textarea:focus-visible {
 }
 
 @media (max-width: 860px) {
-  .vn-liste { grid-template-columns: 1fr; gap: 24px; }   /* Paare untereinander */
-  .galerie { grid-template-columns: repeat(3, 1fr); gap: 10px; }
-  .galerie figcaption { font-size: .75rem; }
+  .galerie { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .galerie figcaption { font-size: var(--fs-xs); }
   .foto-zu { top: 8px; right: 8px; }
 }
