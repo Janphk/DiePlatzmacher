@@ -229,32 +229,18 @@ select:focus-visible, textarea:focus-visible {
 }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 
-/* Vorher/Nachher-Paar rechts im Startbereich */
-.hero-bild { margin: 0; }
-.hero-paar {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-}
-.hero-paar img { cursor: auto; }   /* Form kommt von .vn-bild img (quadratisch, Abschnitt 8) */
-.hero-bild figcaption {
-  margin-top: 8px;
-  font-size: var(--fs-sm);
-  color: var(--ink-soft);
-}
-
-/* Die vier Zusagen als ruhige Reihe: keine Karte, nur eine feine Linie darüber */
-.zusagen {
+.trust-card {
   list-style: none;
-  margin: 48px 0 0;
-  padding: 24px 0 0;
-  border-top: 1px solid var(--line);
+  margin: 0; padding: 24px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-box);
+  box-shadow: var(--shadow);
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 24px;
+  gap: 16px;
 }
-.zusagen li { font-size: var(--fs-md); }
-.zusagen strong {
+.trust-card li { font-size: var(--fs-md); }
+.trust-card strong {
   display: block;
   color: var(--ink);
   margin-bottom: 4px;
@@ -464,10 +450,6 @@ select:focus-visible, textarea:focus-visible {
   .footer-inner { flex-direction: column; align-items: flex-start; }
 }
 
-@media (max-width: 860px) {
-  .zusagen { grid-template-columns: 1fr 1fr; margin-top: 32px; }
-}
-
 @media (max-width: 520px) {
   .logo-text { display: none; }    /* auf schmalen Displays nur das Kürzel, damit Telefon und Menü Platz haben */
   .btn-big { font-size: var(--fs-lg); }
@@ -671,17 +653,14 @@ select:focus-visible, textarea:focus-visible {
   cursor: zoom-in;            /* Lupe: zeigt, dass man es vergrößern kann */
 }
 
-/* Vorher/Nachher: am PC die zwei Fotos links und der Text rechts daneben,
-   auf dem Handy der Text unter den Fotos. Vorher und Nachher stehen
-   immer nebeneinander. (Das zweite Paar steht oben im Startbereich.) */
+/* Vorher/Nachher: am PC beide Paare nebeneinander (4 Fotos in einer Reihe),
+   auf dem Handy die Paare untereinander, Vorher und Nachher aber immer
+   nebeneinander. */
 .vn-liste {
   display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 32px;
   margin-bottom: 32px;
-}
-@media (min-width: 861px) {
-  .vn-liste .vorher-nachher { grid-template-columns: minmax(0, 260px) minmax(0, 260px) 1fr; }
-  .vn-liste .vn-text { grid-column: auto; align-self: center; margin: 0 0 0 24px; max-width: 46ch; }
 }
 .vorher-nachher {
   display: grid;
@@ -780,6 +759,7 @@ select:focus-visible, textarea:focus-visible {
 }
 
 @media (max-width: 860px) {
+  .vn-liste { grid-template-columns: 1fr; gap: 24px; }   /* Paare untereinander */
   .galerie { grid-template-columns: repeat(3, 1fr); gap: 8px; }
   .galerie figcaption { font-size: var(--fs-xs); }
   .foto-zu { top: 8px; right: 8px; }

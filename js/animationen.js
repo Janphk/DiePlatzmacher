@@ -33,7 +33,7 @@
 
     var startbereich = function () {
       gsap.from(".hero-text > *", Object.assign({}, einblenden, { stagger: 0.06 }));
-      gsap.from(".hero-bild, .zusagen", Object.assign({}, einblenden, { delay: 0.2, stagger: 0.1 }));
+      gsap.from(".trust-card", Object.assign({}, einblenden, { delay: 0.2 }));
 
       // Strich unter „frei“: zieht sich einmal von links nach rechts.
       //   delay    = nach wie vielen Sekunden er losgeht
