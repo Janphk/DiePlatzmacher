@@ -24,13 +24,32 @@
 
     /* ---------- 1. Sanftes Einblenden ----------------------- */
 
-    // Hero: beim Laden der Seite nacheinander einblenden
-    gsap.from(".hero-text > *", {
-      y: 24, autoAlpha: 0, duration: 0.7, ease: "power2.out", stagger: 0.08
-    });
-    gsap.from(".trust-card li", {
-      y: 16, autoAlpha: 0, duration: 0.6, ease: "power2.out", stagger: 0.1, delay: 0.3
-    });
+    // Hero: beim Laden der Seite nacheinander einblenden.
+    // Läuft gerade das Intro (js/intro.js), wartet der Hero, bis es fertig ist.
+    var heroEinblenden = function () {
+      gsap.from(".hero-text > *", {
+        y: 24, autoAlpha: 0, duration: 0.7, ease: "power2.out", stagger: 0.08
+      });
+      gsap.from(".trust-card li", {
+        y: 16, autoAlpha: 0, duration: 0.6, ease: "power2.out", stagger: 0.1, delay: 0.3
+      });
+
+      // Strich unter „frei“ (siehe Abschnitt 3)
+      // duration = wie viele Sekunden das Ziehen dauert,
+      // delay = wie viele Sekunden nach dem Intro es losgeht.
+      var strich = document.querySelector(".mark-line path");
+      if (strich) {
+        gsap.fromTo(strich,
+          { strokeDasharray: 1, strokeDashoffset: 1 },
+          { strokeDashoffset: 0, duration: 4, ease: "power1.inOut", delay: 1.2 }
+        );
+      }
+    };
+    if (document.documentElement.classList.contains("intro")) {
+      document.addEventListener("intro:fertig", heroEinblenden, { once: true });
+    } else {
+      heroEinblenden();
+    }
 
     // Einzelne Elemente: blenden ein, sobald sie ins Bild scrollen
     gsap.utils.toArray(
@@ -83,13 +102,8 @@
     // Zieht sich einmal ruhig von links nach rechts, nachdem die
     // Überschrift eingeblendet ist, und bleibt dann stehen.
 
-    var strich = document.querySelector(".mark-line path");
-    if (strich) {
-      gsap.fromTo(strich,
-        { strokeDasharray: 1, strokeDashoffset: 1 },
-        { strokeDashoffset: 0, duration: 1.1, ease: "power2.inOut", delay: 0.8 }
-      );
-    }
+    // Die Animation selbst steht oben bei heroEinblenden, damit sie
+    // nach dem Intro startet und nicht schon dahinter abläuft.
 
   });
 })();

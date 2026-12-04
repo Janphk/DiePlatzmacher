@@ -8,6 +8,7 @@
    4. Die einzelnen Abschnitte der Seite
    5. Anpassung für Handy und Tablet
    6. Animationen (Hover, Glanz, Linie)
+   7. Intro beim ersten Besuch (Strichmännchen)
    ============================================================ */
 
 
@@ -503,3 +504,77 @@ select:focus-visible, textarea:focus-visible {
   }
 }
 
+
+
+/* ---------- 7. Intro beim ersten Besuch ----------------------
+   Drei Strichmännchen tragen die Kartons aus dem Bild, danach
+   erscheint die Seite. Normalerweise unsichtbar; sichtbar nur,
+   wenn <html> die Klasse "intro" hat (gesetzt im <head>,
+   gesteuert von js/intro.js).
+   ------------------------------------------------------------ */
+.intro-overlay { display: none; }
+
+.intro .intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;            /* liegt über allem, auch über dem Kopfbereich */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  background: linear-gradient(180deg, var(--bg-alt), var(--bg));   /* wie der Hero */
+  /* Notbremse: Sollte das Skript hängen, verschwindet das Intro
+     nach 6 Sekunden trotzdem von selbst. */
+  animation: intro-notaus .01s 6s forwards;
+}
+@keyframes intro-notaus { to { opacity: 0; visibility: hidden; } }
+
+.intro-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--ink);
+}
+
+.intro-szene {
+  width: min(100%, 760px);
+  height: auto;
+  overflow: visible;
+  /* Links und rechts weich ausblenden: Die Männchen kommen
+     aus dem Nichts und verschwinden wieder darin. */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+}
+.intro-boden {
+  stroke: var(--line);
+  stroke-width: 2;
+}
+.intro-mann line,
+.intro-mann circle {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.intro-karton rect  { fill: var(--accent); }
+.intro-karton .karton-kante { stroke: var(--accent-dk); stroke-width: 2; }
+.intro-karton .karton-band  { fill: #f2c48f; }   /* Klebeband, helles Orange */
+
+.intro-skip {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  font: inherit;
+  font-size: .9rem;
+  color: var(--ink-soft);
+  background: rgb(255 255 255 / .8);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: .45em 1.1em;
+  cursor: pointer;
+}
+.intro-skip:hover,
+.intro-skip:focus-visible { color: var(--ink); border-color: var(--accent); }
