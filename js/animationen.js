@@ -3,9 +3,9 @@
    Benötigt: js/gsap.min.js und js/ScrollTrigger.min.js (vorher laden)
 
    Aufbau dieser Datei:
-   1. Sanftes Einblenden beim Scrollen
-   2. Linie bei „So läuft es ab“
-   3. Strich unter „frei“ in der Überschrift
+   1. Startbereich: Überschrift, Kasten und Strich unter „frei“
+   2. Sanftes Einblenden beim Scrollen
+   3. Linie bei „So läuft es ab“
 
    Wer auf Handy oder PC „Bewegung reduzieren“ eingestellt hat,
    bekommt keine dieser Animationen zu sehen. Die Seite ist dann
@@ -17,16 +17,15 @@
   if (!window.gsap || !window.ScrollTrigger) return;
   gsap.registerPlugin(ScrollTrigger);
 
-
   var mm = gsap.matchMedia();
 
   mm.add("(prefers-reduced-motion: no-preference)", function () {
 
-    /* ---------- 1. Sanftes Einblenden ----------------------- */
+    /* ---------- 1. Startbereich ----------------------------- */
+    // Läuft gerade das Intro (js/intro.js), startet das hier erst,
+    // wenn das Intro fertig ist. Sonst sofort beim Laden.
 
-    // Hero: beim Laden der Seite nacheinander einblenden.
-    // Läuft gerade das Intro (js/intro.js), wartet der Hero, bis es fertig ist.
-    var heroEinblenden = function () {
+    var startbereich = function () {
       gsap.from(".hero-text > *", {
         y: 24, autoAlpha: 0, duration: 0.7, ease: "power2.out", stagger: 0.08
       });
@@ -34,22 +33,28 @@
         y: 16, autoAlpha: 0, duration: 0.6, ease: "power2.out", stagger: 0.1, delay: 0.3
       });
 
-      // Strich unter „frei“ (siehe Abschnitt 3)
-      // duration = wie viele Sekunden das Ziehen dauert,
-      // delay = wie viele Sekunden nach dem Intro es losgeht.
+      // Strich unter „frei“: zieht sich einmal von links nach rechts.
+      //   delay    = nach wie vielen Sekunden er losgeht
+      //   duration = wie viele Sekunden das Ziehen dauert
+      // autoRound: false muss bleiben, sonst rundet GSAP die Werte
+      // auf ganze Zahlen und der Strich springt auf einmal ganz da.
       var strich = document.querySelector(".mark-line path");
       if (strich) {
         gsap.fromTo(strich,
           { strokeDasharray: 1, strokeDashoffset: 1 },
-          { strokeDashoffset: 0, duration: 4, ease: "power1.inOut", delay: 1.2 }
+          { strokeDashoffset: 0, delay: 0.5, duration: 2, ease: "sine.inOut", autoRound: false }
         );
       }
     };
+
     if (document.documentElement.classList.contains("intro")) {
-      document.addEventListener("intro:fertig", heroEinblenden, { once: true });
+      document.addEventListener("intro:fertig", startbereich, { once: true });
     } else {
-      heroEinblenden();
+      startbereich();
     }
+
+
+    /* ---------- 2. Sanftes Einblenden beim Scrollen --------- */
 
     // Einzelne Elemente: blenden ein, sobald sie ins Bild scrollen
     gsap.utils.toArray(
@@ -74,7 +79,7 @@
     });
 
 
-    /* ---------- 2. Linie bei „So läuft es ab“ --------------- */
+    /* ---------- 3. Linie bei „So läuft es ab“ --------------- */
     // Die Linie selbst ist in style.css gestaltet (.steps::after).
     // Hier wird nur ihr Fortschritt (--linie, 0 bis 1) an das Scrollen gekoppelt.
 
@@ -96,14 +101,6 @@
         scrollTrigger: { trigger: steps, start: "top 75%", end: "bottom 65%", scrub: 0.6 }
       });
     }
-
-
-    /* ---------- 3. Strich unter „frei“ ---------------------- */
-    // Zieht sich einmal ruhig von links nach rechts, nachdem die
-    // Überschrift eingeblendet ist, und bleibt dann stehen.
-
-    // Die Animation selbst steht oben bei heroEinblenden, damit sie
-    // nach dem Intro startet und nicht schon dahinter abläuft.
 
   });
 })();

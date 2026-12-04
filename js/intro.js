@@ -28,7 +28,10 @@
   }
 
   // Intro komplett wegräumen, Seite wieder normal.
+  // (maenner wird weiter unten gefüllt; hier nur die Geh-Bewegungen stoppen)
+  var maenner = [];
   function aufraeumen() {
+    maenner.forEach(function (m) { (m.geh || []).forEach(function (t) { t.kill(); }); });
     meldeFertig();
     html.classList.remove("intro");
     html.style.overflow = "";
@@ -50,7 +53,7 @@
 
 
   /* ---------- Figuren einsammeln -------------------------- */
-  var maenner = gsap.utils.toArray(".intro-mann").map(function (g, i) {
+  maenner = gsap.utils.toArray(".intro-mann").map(function (g, i) {
     return {
       mann:   g,
       beine:  g.querySelectorAll(".bein"),
@@ -139,10 +142,7 @@
   // 5. Raum ist frei: Intro blendet aus, die Seite erscheint
   tl.add(meldeFertig, 2.05);
   tl.to(overlay, { autoAlpha: 0, duration: 0.45, ease: "power1.inOut" }, 2.05);
-  tl.add(function () {
-    maenner.forEach(function (m) { (m.geh || []).forEach(function (t) { t.kill(); }); });
-    aufraeumen();
-  });
+  tl.add(aufraeumen);
 
 
   /* ---------- Überspringen -------------------------------- */
