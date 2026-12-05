@@ -182,6 +182,18 @@ select:focus-visible, textarea:focus-visible {
 .logo-mark svg { width: 100%; height: 100%; }
 .logo-mark text { font-family: inherit; }   /* Monogramm in derselben Schrift wie die Seite */
 .logo-text { font-size: var(--fs-base); }
+.logo-zusatz { font-weight: 500; color: var(--accent-dk); }   /* „Rhein-Main“ im Firmennamen, etwas leichter */
+.logo-text, .nav a, .btn-phone { white-space: nowrap; }   /* nichts im Kopfbereich bricht in zwei Zeilen um */
+/* Kleine Laptop-Breite: Navigation und Telefon brauchen den Platz,
+   dann steht oben nur „Die Platzmacher“ und die Abstände werden etwas enger. */
+@media (min-width: 861px) and (max-width: 1080px) {
+  .logo-zusatz { display: none; }
+  .header-inner, .nav { gap: 16px; }
+}
+@media (min-width: 861px) and (max-width: 940px) {
+  .header-inner, .nav { gap: 10px; }
+  .btn-phone { padding: 0 10px; }
+}
 
 .nav { display: flex; gap: 24px; }
 .nav a {
